@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # mysql:
+  #   image: mysql:8.0
+  #   container_name: mysql-pedidos
+  #   environment:
+  #     MYSQL_ROOT_PASSWORD: root
+  #     MYSQL_DATABASE: procesamiento_pedidos
+  #   ports:
+  #     - "3307:3306"
+  #   volumes:
+  #     - mysql_data:/var/lib/mysql
+  #     - ./mysql/init:/docker-entrypoint-initdb.d
+  #   networks:
+  #     - pedidos-network
+  #   restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-pedidos
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - pedidos-network
+    restart: unless-stopped
+
+volumes:
+  # mysql_data:
+  #   driver: local
+  rabbitmq_data:
+    driver: local
+
+networks:
+  pedidos-network:
+    driver: bridge
